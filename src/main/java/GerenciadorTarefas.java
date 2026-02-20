@@ -33,8 +33,12 @@ public class GerenciadorTarefas {
     }
 
     public List<Tarefa> buscarPorTitulo(String titulo) {
+        String termo = titulo.toLowerCase();
+
         return tarefas.stream()
-                .filter(t -> t.getTitulo().contains(titulo))
+                .filter(t -> t.getTitulo()
+                        .toLowerCase()
+                        .contains(termo))
                 .collect(Collectors.toList());
     }
 }
